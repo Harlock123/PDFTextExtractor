@@ -7,6 +7,9 @@
         <Nullable>enable</Nullable>
         <PublishAot>true</PublishAot>
         <InvariantGlobalization>true</InvariantGlobalization>
+        <Version>0.1.0</Version>
+        <!-- The program's icon (Windows shows it on the .exe): Assets/make-icons.sh renders it from AppIcon.svg. -->
+        <ApplicationIcon>Assets/AppIcon.ico</ApplicationIcon>
     </PropertyGroup>
 
 </Project>

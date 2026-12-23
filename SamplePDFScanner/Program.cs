@@ -91,6 +91,16 @@ namespace PdfTextExtractor
         public int TotalTokens { get; set; }
     }
 
+    // Source-generated JSON for the request and the reply, so serialization works in a native-AOT build too
+    // (PublishAot is on) and needs no reflection. Same naming policy as before; the JsonPropertyName attributes
+    // still decide the names on the wire.
+    [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, WriteIndented = false)]
+    [JsonSerializable(typeof(RequestPayload))]
+    [JsonSerializable(typeof(ApiResponse))]
+    internal partial class ChatJsonContext : JsonSerializerContext
+    {
+    }
+
     class Program
     {
         private static readonly HttpClient httpClient = new HttpClient();
@@ -98,9 +108,17 @@ namespace PdfTextExtractor
 
         static async Task Main(string[] args)
         {
+            // Lets a build check that a packed program starts.
+            if (args is ["--version" or "-v"])
+            {
+                var version = typeof(Program).Assembly.GetName().Version;
+                Console.WriteLine($"SamplePDFScanner {version?.ToString(3)}");
+                return;
+            }
+
             if (args.Length == 0)
             {
-                Console.WriteLine("Usage: SamplePDFScanner <path-to-pdf-file>");
+                Console.WriteLine("Usage: SamplePDFScanner <path-to-pdf-file>   (or --version)");
                 return;
             }
 
@@ -169,15 +187,7 @@ namespace PdfTextExtractor
                 Temperature = 0.1
             };
 
-            // Serialize with proper options
-            var jsonOptions = new JsonSerializerOptions
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-                WriteIndented = false,
-                TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver()
-            };
-
-            string jsonPayload = JsonSerializer.Serialize(requestPayload, jsonOptions);
+            string jsonPayload = JsonSerializer.Serialize(requestPayload, ChatJsonContext.Default.RequestPayload);
             var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
 
             try
@@ -193,7 +203,7 @@ namespace PdfTextExtractor
                 string responseContent = await response.Content.ReadAsStringAsync();
                 
                 // Deserialize using strongly-typed classes
-                ApiResponse? apiResponse = JsonSerializer.Deserialize<ApiResponse>(responseContent, jsonOptions);
+                ApiResponse? apiResponse = JsonSerializer.Deserialize(responseContent, ChatJsonContext.Default.ApiResponse);
                 
                 if (apiResponse?.Choices?.Length > 0)
                 {

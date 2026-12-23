@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges">
+  <!-- SamplePDFScanner's icon for 16-24 px: the page, two of its lines going out green, and the red PDF band (no
+       letters or spark: too small to read). On a 3-unit grid, so 16 px lands on whole pixels too. -->
+  <rect x="0" y="0" width="24" height="24" rx="5" fill="#1a1b26"/>
+  <rect x="3" y="3" width="12" height="18" fill="#e6e9f5"/>
+  <rect x="12" y="3" width="3" height="3" fill="#9aa5ce"/>
+  <rect x="6" y="6" width="9" height="3" fill="#3d59a1"/>
+  <rect x="15" y="6" width="6" height="3" fill="#9ece6a"/>
+  <rect x="6" y="12" width="9" height="3" fill="#3d59a1"/>
+  <rect x="15" y="12" width="6" height="3" fill="#9ece6a"/>
+  <rect x="3" y="18" width="9" height="3" fill="#f7768e"/>
+</svg>
